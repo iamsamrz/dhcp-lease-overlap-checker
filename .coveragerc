@@ -1,0 +1,7 @@
+[run]
+branch = True
+include = */checker.py
+patch = subprocess
+
+[report]
+precision = 1

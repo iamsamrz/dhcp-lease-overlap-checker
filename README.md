@@ -1,8 +1,10 @@
 # DHCP Lease Overlap Checker
 
-[![Tests](https://github.com/iamsamrz/dhcp-lease-overlap-checker/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/dhcp-lease-overlap-checker/actions/workflows/tests.yml)
+[![Tests](https://github.com/iamsamrz/dhcp-lease-overlap-checker/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/dhcp-lease-overlap-checker/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/iamsamrz/dhcp-lease-overlap-checker?label=release)](https://github.com/iamsamrz/dhcp-lease-overlap-checker/releases/latest) [![MIT license](https://img.shields.io/github/license/iamsamrz/dhcp-lease-overlap-checker)](LICENSE) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB)](#quick-start) [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fiamsamrz%2Fdhcp-lease-overlap-checker%2Fcoverage-badge%2Fcoverage-badge.json)](https://github.com/iamsamrz/dhcp-lease-overlap-checker/actions/workflows/tests.yml)
 
 Check an IPv4 DHCP pool before a cutover. The CLI reports static IPs and reservations inside the proposed dynamic range, duplicate IPs, and addresses outside the scope. It reads local files and writes a CSV report to stdout.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local tests and pull request requirements, and [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Quick start
 

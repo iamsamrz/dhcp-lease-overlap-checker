@@ -48,3 +48,35 @@ class CheckerTests(unittest.TestCase):
                 result = check(ROOT / "examples/cutover.csv", start, end)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("usable host range", result.stderr)
+
+    def test_bad_csv_fields(self):
+        cases = (
+            ("kind,ip\n", "expected columns"),
+            ("kind,name,ip\n", "no assignments"),
+            ("kind,name,ip\nunknown,router,192.0.2.1\n", "kind must be"),
+            ("kind,name,ip\nstatic,,192.0.2.1\n", "name is required"),
+            ('kind,name,ip\nstatic,"truncated\n', "unexpected end of data"),
+        )
+        with TemporaryDirectory() as directory:
+            fixture = Path(directory) / "bad.csv"
+            for contents, diagnostic in cases:
+                with self.subTest(diagnostic=diagnostic):
+                    fixture.write_text(contents, encoding="utf-8")
+                    result = check(fixture)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(diagnostic, result.stderr)
+
+    def test_network_and_broadcast_addresses_cannot_be_used(self):
+        with TemporaryDirectory() as directory:
+            fixture = Path(directory) / "endpoints.csv"
+            fixture.write_text(
+                "kind,name,ip\nstatic,network,192.0.2.0\nreservation,broadcast,192.0.2.255\n",
+                encoding="utf-8",
+            )
+            result = check(fixture)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual(
+                [row["issues"] for row in csv.DictReader(io.StringIO(result.stdout))],
+                ["unusable_host_address", "unusable_host_address"],
+            )
