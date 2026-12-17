@@ -1,0 +1,7 @@
+kind,name,ip
+static,lab-switch,192.0.2.75
+static,lab-router,192.0.2.1
+reservation,lab-printer,192.0.2.40
+reservation,lab-scanner,192.0.2.40
+reservation,lab-terminal,192.0.2.150
+static,other-site-device,198.51.100.12
