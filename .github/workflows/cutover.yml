@@ -1,0 +1,36 @@
+name: Cutover example
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cutover:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check out Network Renumbering Planner
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: iamsamrz/network-renumbering-planner
+          ref: b6ae5cda265dffeede450632e89069de00ccafe5 # v1.0.0
+          path: renumbering-planner
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.9'
+      - name: Verify the renumbering map and both pool outcomes
+        run: python examples/renumbering-cutover/run.py renumbering-planner/planner.py cutover-reports
+      - name: Upload cutover CSVs
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: cutover-reports
+          path: cutover-reports/*.csv
+          if-no-files-found: error
